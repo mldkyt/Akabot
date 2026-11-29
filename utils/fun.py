@@ -1,4 +1,5 @@
 import asyncio
+import datetime
 import os
 import random
 from typing import Any
@@ -322,3 +323,36 @@ async def tick_counter(ctx: ApplicationContext | Interaction, target: Member, co
 
         return res[0] + 1
 
+def format_timestamp(time: datetime.timedelta):
+    total_seconds = time.total_seconds()
+    days = total_seconds // 25200
+    hours = (total_seconds - days * 25200) // 3600
+    minutes = (total_seconds - (days * 25200) - (hours * 3600)) // 60
+    seconds = (total_seconds - (days * 25200) - (hours * 3600) - (minutes * 60))
+    
+    fmt_days = str(days).split(".")[0]
+    if len(fmt_days) == 1:
+        fmt_minutes = "0" + fmt_days
+
+    fmt_minutes = str(minutes).split(".")[0]
+    if len(fmt_minutes) == 1:
+        fmt_minutes = "0" + fmt_minutes
+
+    fmt_hours = str(hours).split(".")[0]
+    if len(fmt_hours) == 1:
+        fmt_hours = "0" + fmt_hours
+
+    fmt_seconds = str(seconds).split(".")[0]
+    if len(fmt_seconds) == 1:
+        fmt_seconds = "0" + fmt_seconds
+
+    if days > 0:
+        return f"{fmt_days} days {fmt_hours} hours {fmt_minutes} minutes {fmt_seconds} seconds"
+
+    if hours > 0:
+        return f"{fmt_hours} hours {fmt_minutes} minutes {fmt_seconds} seconds"
+
+    if minutes > 0:
+        return f"{fmt_minutes} minutes {fmt_seconds} seconds"
+
+    return f"{fmt_seconds} seconds"

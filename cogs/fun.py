@@ -1,8 +1,9 @@
+import datetime
 from discord import Cog, Bot, ApplicationContext, Embed, SlashCommandGroup, Member, Color, User, \
-    IntegrationType
+    IntegrationType, slash_command
 
 from database import engine
-from utils.fun import nb_embed, ensure_consent, ConsentView, get_consent, \
+from utils.fun import format_timestamp, nb_embed, ensure_consent, ConsentView, get_consent, \
     setting_allow_rp_commands, tick_counter, ActionBack
 from utils.message_appends import apply_appends
 
@@ -498,6 +499,19 @@ class Fun(Cog):
         await ctx.respond(apply_appends(ctx.user.id,
                                         f"You and {target} are on consent level {consent_level}: {CONSENT_LEVELS[consent_level]}"),
                           ephemeral=True)
+
+    @slash_command()
+    async def last_message(self, ctx: ApplicationContext, user: Member):
+        """Get last message by member"""
+
+        async for message in ctx.channel.history(limit=300):
+            if message.author.id == user.id:
+                time = datetime.datetime.now(datetime.UTC) - message.created_at
+                time_fmt = format_timestamp(time)
+                await ctx.respond(f"Last message from {user.display_name}: {message.created_at} ({time_fmt})", ephemeral=True)
+                return
+        
+        await ctx.respond("No messages found in the current channel", ephemeral=True)
 
 
 def setup(bot):
