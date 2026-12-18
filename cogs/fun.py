@@ -3,8 +3,17 @@ from discord import Cog, Bot, ApplicationContext, Embed, SlashCommandGroup, Memb
     IntegrationType, slash_command
 
 from database import engine
-from utils.fun import format_timestamp, nb_embed, ensure_consent, ConsentView, get_consent, \
-    setting_allow_rp_commands, tick_counter, ActionBack
+from utils.fun import (
+    format_timestamp,
+    nb_embed,
+    ensure_consent,
+    ConsentView,
+    get_consent,
+    setting_allow_rp_commands,
+    tick_counter,
+    ActionBack,
+    AddAkabotView,
+)
 from utils.message_appends import apply_appends
 
 
@@ -28,7 +37,7 @@ class Fun(Cog):
         if lurk is None:
             return
 
-        await ctx.respond(embed=lurk)
+        await ctx.respond(embed=lurk, view=AddAkabotView(self.bot.user.id))
 
     @rp_group.command()
     async def shrug(self, ctx: ApplicationContext):
@@ -41,7 +50,7 @@ class Fun(Cog):
         if shrug is None:
             return
 
-        await ctx.respond(embed=shrug)
+        await ctx.respond(embed=shrug, view=AddAkabotView(self.bot.user.id))
 
     @rp_group.command()
     async def wave(self, ctx: ApplicationContext):
@@ -54,7 +63,7 @@ class Fun(Cog):
         if wave is None:
             return
 
-        await ctx.respond(embed=wave)
+        await ctx.respond(embed=wave, view=AddAkabotView(self.bot.user.id))
 
     @rp_group.command()
     async def poke(self, ctx: ApplicationContext, target: Member):
@@ -76,7 +85,7 @@ class Fun(Cog):
         if poke is None:
             return
 
-        await ctx.respond(target.mention, embed=poke, view=ActionBack("poke", ctx.user, target))
+        await ctx.respond(target.mention, embed=poke, view=ActionBack("poke", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def smile(self, ctx: ApplicationContext):
@@ -102,7 +111,7 @@ class Fun(Cog):
         if wink is None:
             return
 
-        await ctx.respond(embed=wink)
+        await ctx.respond(embed=wink, view=AddAkabotView(self.bot.user.id))
 
     @rp_group.command()
     async def blush(self, ctx: ApplicationContext):
@@ -115,7 +124,7 @@ class Fun(Cog):
         if blush is None:
             return
 
-        await ctx.respond(embed=blush)
+        await ctx.respond(embed=blush, view=AddAkabotView(self.bot.user.id))
 
     @rp_group.command()
     async def smug(self, ctx: ApplicationContext):
@@ -128,7 +137,7 @@ class Fun(Cog):
         if smug is None:
             return
 
-        await ctx.respond(embed=smug)
+        await ctx.respond(embed=smug, view=AddAkabotView(self.bot.user.id))
 
     @rp_group.command()
     async def tickle(self, ctx: ApplicationContext, target: Member):
@@ -150,7 +159,7 @@ class Fun(Cog):
         if tickle is None:
             return
 
-        await ctx.respond(target.mention, embed=tickle, view=ActionBack("tickle", ctx.user, target))
+        await ctx.respond(target.mention, embed=tickle, view=ActionBack("tickle", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def yeet(self, ctx: ApplicationContext, target: Member):
@@ -172,7 +181,7 @@ class Fun(Cog):
         if yeet is None:
             return
 
-        await ctx.respond(target.mention, embed=yeet, view=ActionBack("yeet", ctx.user, target))
+        await ctx.respond(target.mention, embed=yeet, view=ActionBack("yeet", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def highfive(self, ctx: ApplicationContext, target: Member):
@@ -194,7 +203,7 @@ class Fun(Cog):
         if highfive is None:
             return
 
-        await ctx.respond(target.mention, embed=highfive, view=ActionBack("highfive", ctx.user, target))
+        await ctx.respond(target.mention, embed=highfive, view=ActionBack("highfive", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def wag(self, ctx: ApplicationContext):
@@ -207,7 +216,7 @@ class Fun(Cog):
         if wag is None:
             return
 
-        await ctx.respond(embed=wag)
+        await ctx.respond(embed=wag, view=AddAkabotView(self.bot.user.id))
 
     @rp_group.command()
     async def bite(self, ctx: ApplicationContext, target: Member):
@@ -229,7 +238,7 @@ class Fun(Cog):
         if bite is None:
             return
 
-        await ctx.respond(target.mention, embed=bite, view=ActionBack("bite", ctx.user, target))
+        await ctx.respond(target.mention, embed=bite, view=ActionBack("bite", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def cuddle(self, ctx: ApplicationContext, target: Member):
@@ -251,7 +260,7 @@ class Fun(Cog):
         if cuddle is None:
             return
 
-        await ctx.respond(target.mention, embed=cuddle, view=ActionBack("cuddle", ctx.user, target))
+        await ctx.respond(target.mention, embed=cuddle, view=ActionBack("cuddle", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def kick(self, ctx: ApplicationContext, target: Member):
@@ -273,7 +282,7 @@ class Fun(Cog):
         if kick is None:
             return
 
-        await ctx.respond(target.mention, embed=kick, view=ActionBack("kick", ctx.user, target))
+        await ctx.respond(target.mention, embed=kick, view=ActionBack("kick", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def carry(self, ctx: ApplicationContext, target: Member):
@@ -317,7 +326,7 @@ class Fun(Cog):
         if hug is None:
             return
 
-        await ctx.respond(target.mention, embed=hug, view=ActionBack("hug", ctx.user, target))
+        await ctx.respond(target.mention, embed=hug, view=ActionBack("hug", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def bonk(self, ctx: ApplicationContext, target: Member):
@@ -339,7 +348,7 @@ class Fun(Cog):
         if bonk is None:
             return
 
-        await ctx.respond(target.mention, embed=bonk, view=ActionBack("bonk", ctx.user, target))
+        await ctx.respond(target.mention, embed=bonk, view=ActionBack("bonk", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def pat(self, ctx: ApplicationContext, target: Member):
@@ -361,7 +370,7 @@ class Fun(Cog):
         if pat is None:
             return
 
-        await ctx.respond(target.mention, embed=pat, view=ActionBack("pat", ctx.user, target))
+        await ctx.respond(target.mention, embed=pat, view=ActionBack("pat", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def kiss(self, ctx: ApplicationContext, target: Member):
@@ -383,7 +392,7 @@ class Fun(Cog):
         if kiss is None:
             return
 
-        await ctx.respond(target.mention, embed=kiss, view=ActionBack(category="kiss", source=ctx.user, target=target))
+        await ctx.respond(target.mention, embed=kiss, view=ActionBack(category="kiss", source=ctx.user, target=target, discord_bot_id=self.bot.user.id))
 
     @rp_group.command()
     async def slap(self, ctx: ApplicationContext, target: Member):
@@ -405,7 +414,7 @@ class Fun(Cog):
         if slap is None:
             return
 
-        await ctx.respond(target.mention, embed=slap, view=ActionBack("slap", ctx.user, target))
+        await ctx.respond(target.mention, embed=slap, view=ActionBack("slap", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def lappillow(self, ctx: ApplicationContext, target: Member):
@@ -427,7 +436,7 @@ class Fun(Cog):
         if lappillow is None:
             return
 
-        await ctx.respond(target.mention, embed=lappillow, view=ActionBack("lappillow", ctx.user, target))
+        await ctx.respond(target.mention, embed=lappillow, view=ActionBack("lappillow", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def handhold(self, ctx: ApplicationContext, target: Member):
@@ -449,7 +458,7 @@ class Fun(Cog):
         if handhold is None:
             return
 
-        await ctx.respond(target.mention, embed=handhold, view=ActionBack("handhold", ctx.user, target))
+        await ctx.respond(target.mention, embed=handhold, view=ActionBack("handhold", ctx.user, target, self.bot.user.id))
 
     @rp_group.command()
     async def consent(self, ctx: ApplicationContext, target: User):

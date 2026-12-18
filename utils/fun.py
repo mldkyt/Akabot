@@ -1,11 +1,19 @@
 import asyncio
 import datetime
-import os
-import random
 from typing import Any
 
 from aiohttp import ClientSession
-from discord import Embed, ApplicationContext, Color, EmbedAuthor, EmbedFooter, Member, User, Interaction
+from discord import (
+    Embed,
+    ApplicationContext,
+    Color,
+    EmbedAuthor,
+    EmbedFooter,
+    Member,
+    User,
+    Interaction,
+    ButtonStyle,
+)
 from discord.ui import View, button, Button
 from sqlalchemy import select, update, insert, Connection, Row
 
@@ -19,6 +27,18 @@ setting_allow_rp_commands = KV(
     default="true"
 )
 
+class AddAkabotView(View):
+    def __init__(self, discord_bot_id: int):
+        super().__init__()
+        self.add_item(
+            Button(
+                label="Add Akabot",
+                style=ButtonStyle.url,
+                url=f"https://discord.com/discovery/applications/{discord_bot_id}"
+            )
+        )
+
+
 class ActionBack(View):
     LANGMAP = {
         "lappillow": "Swap pillows :3",
@@ -26,7 +46,7 @@ class ActionBack(View):
         "yeet": "Revenge >:3"
     }
 
-    def __init__(self, category: str, source: Member, target: Member):
+    def __init__(self, category: str, source: Member, target: Member, discord_bot_id: int):
         self.category = category
         super().__init__(timeout=300, disable_on_timeout=True)
         self.button_label = self.LANGMAP[self.category] if self.category in self.LANGMAP else (
@@ -35,6 +55,14 @@ class ActionBack(View):
         self.button = Button(label=self.button_label)
         self.button.callback = self.action_back
         self.add_item(self.button)
+
+        self.add_item(
+            Button(
+                label="Add Akabot",
+                style=ButtonStyle.url,
+                url=f"https://discord.com/discovery/applications/{discord_bot_id}"
+            )
+        )
 
         self.source = source
         self.target = target
