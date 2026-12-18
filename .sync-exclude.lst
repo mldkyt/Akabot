@@ -1,0 +1,24 @@
+.venv/
+venv/
+
+__pycache__/
+
+.idea/
+/docs/
+
+/logs/
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml
+
+.venv
+venv
+logs/
