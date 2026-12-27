@@ -1,4 +1,5 @@
 import datetime
+from zoneinfo import ZoneInfo
 
 from discord import Bot, Cog
 from discord.ext.tasks import loop
@@ -6,7 +7,7 @@ from sqlalchemy import select, update
 
 from database import engine, periodic_messages
 from logger import akabot_logger
-from utils.timezones import get_now
+from utils.timezones import get_now, get_timezone
 
 
 def next_send_after(now: datetime.datetime, period: str, period_num: int) -> datetime.datetime:
@@ -67,9 +68,16 @@ class PeriodicMessages(Cog):
         except (TypeError, ValueError):
             return
 
+        tz_name = get_timezone(guild_id)
         now = get_now(guild_id)
 
-        if row.next_send > now:
+        next_send = row.next_send
+        # On Postgres, DateTime(timezone=True) comes back timezone-aware;
+        # convert to the guild's naive local wall time before comparing.
+        if next_send.tzinfo is not None:
+            next_send = next_send.astimezone(ZoneInfo(tz_name)).replace(tzinfo=None)
+
+        if next_send > now:
             return
 
         channel = self.bot.get_channel(channel_id)
