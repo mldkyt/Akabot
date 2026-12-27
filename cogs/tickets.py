@@ -23,6 +23,7 @@ from utils.tickets import (
     archive_inactive_tickets,
     hide_archived_tickets,
     is_archived,
+    is_ticket_channel,
     log_ticket_event,
     ticket_archive_time,
     ticket_hide_time,
