@@ -116,10 +116,10 @@ class ChatSummary(Cog):
                 )
                 return
 
-        status = await ctx.respond("Backfilling channel...")
+        await ctx.respond("Backfilling channel...")
         await perform_backfill(ctx.guild, ctx.channel)
-        await status.message.edit(content="Backfilling complete!")
-        await status.message.delete(delay=5)
+        await ctx.edit(content="Backfilling complete!")
+        await ctx.delete(delay=5)
 
 
 def setup(bot: Bot):
